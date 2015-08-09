@@ -24,7 +24,7 @@ You don't expect that perfect data are returned.
  {"date":"2014-01-01", "total_downloads":1234}]
 ~~~~
 
-### Total Donwloads Trends
+### Total Downloads Trends
 
 **Endpoint:**
 
