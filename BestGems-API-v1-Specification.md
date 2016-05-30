@@ -40,7 +40,7 @@ GET - /api/v1/gems/[GEM_NAME]/total_downloads.json
  {"date":"2014-07-14","total_downloads":789}]
 ~~~~
 
-### Daily Donwloads Trends
+### Daily Downloads Trends
 
 **Endpoint:**
 
