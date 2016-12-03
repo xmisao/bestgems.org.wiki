@@ -15,61 +15,41 @@ cd bestgems.org
 ## Install gem packages dependencies
 
 ~~~~
-bundle install
+bundle install --path vendor/bundle
 ~~~~
 
 ## Migrating database schema
 
 ~~~~
-sequel -m migrations sqlite://db/master.sqlite3
+bundle exec sequel -m migrations sqlite://db/master.sqlite3
 ~~~~
 
 ## Download sample data
 
-Sample data which includes one week data is available.
+Sample data which includes one week data.
 
 ~~~~
 wget http://bestgems.org.s3.amazonaws.com/bestgems_db_v5_sample_csv.tar.gz
 tar zxvf bestgems_db_v5_sample_csv.tar.gz
-cd  bestgems_db_v5_sample_csv
 ~~~~
 
 ## Import sample data to database
 
-Connect to database.
+Import to sample data using `import_db` tool.
+RACK_ENV environment variable is required.
 
 ~~~~
-sqlite3 ../db/master.sqlite3
-~~~~
-
-Execute following command.
-
-~~~~
-.separator ,
-.import gems.csv `gems`
-.import values.csv `values`
-.import rankings.csv `rankings`
-.import reports.csv `reports`
-.import report_data.csv `report_data`
-.import statistics.csv `statistics`
-.import master.csv `master`
-.quit
-~~~~
-
-move to base path.
-
-~~~~
-cd ..
+RACK_ENV=development bundle exec tools/import_db bestgems_db_v5_sample_csv
 ~~~~
 
 ## Running tests
 
 ~~~~
-rake
+bundle exec rake
 ~~~~
 
 ## Running BestGems.org
 
 ~~~~
-rackup
+bundle exec rackup
 ~~~~
